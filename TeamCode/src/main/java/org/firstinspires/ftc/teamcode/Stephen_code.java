@@ -4,10 +4,10 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 
-@TeleOp(name = "ByteSize TeleOp");
+@TeleOp(name = "Stephen Code")
 // This will be the "auto" stage of the game.
 
-public class bytesizeteleop extends LinearOpMode {
+public class Stephen_code extends LinearOpMode {
 
     @Override
     public void runOpMode() {
