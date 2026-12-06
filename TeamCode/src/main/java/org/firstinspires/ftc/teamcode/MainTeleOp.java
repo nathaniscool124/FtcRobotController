@@ -28,7 +28,7 @@ public class MainTeleOp extends LinearOpMode {
     static final double INTAKE_POWER    = 1.0;
     static final double SERVO1_POWER    = 1.0;
     static final double SERVO2_POWER    = 1.0;
-    static final double HITTER_POWER    = 1.0;
+    static final double HITTER_POWER    = -1.0;
 
     @Override
     public void runOpMode() {
@@ -38,10 +38,10 @@ public class MainTeleOp extends LinearOpMode {
         DcMotor backRight  = hardwareMap.get(DcMotor.class, "backRight");
         DcMotor[] drive = { frontLeft, frontRight, backLeft, backRight };
 
-        frontLeft.setDirection(DcMotorSimple.Direction.REVERSE);
+        frontLeft.setDirection(DcMotorSimple.Direction.FORWARD);
         backLeft.setDirection(DcMotorSimple.Direction.REVERSE);
-        frontRight.setDirection(DcMotorSimple.Direction.FORWARD);
-        backRight.setDirection(DcMotorSimple.Direction.FORWARD);
+        frontRight.setDirection(DcMotorSimple.Direction.REVERSE);
+        backRight.setDirection(DcMotorSimple.Direction.REVERSE);
         for (DcMotor m : drive) {
             m.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
             m.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
