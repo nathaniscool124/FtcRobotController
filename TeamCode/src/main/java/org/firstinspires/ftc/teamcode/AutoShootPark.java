@@ -111,31 +111,28 @@ public class AutoShootPark extends LinearOpMode {
         for (int d : delta) maxDelta = Math.max(maxDelta, Math.abs(d));
 
         int[] start = new int[4];
-        int[] target = new int[4];
+        int totalTarget = 0;
         for (int i = 0; i < 4; i++) {
             start[i] = drive[i].getCurrentPosition();
-            target[i] = start[i] + delta[i];
-            drive[i].setTargetPosition(target[i]);
-            drive[i].setMode(DcMotor.RunMode.RUN_TO_POSITION);
+            totalTarget += Math.abs(delta[i]);
+            drive[i].setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         }
 
+        // Plain power like teleop; encoders only measure how far we've gone
         ElapsedTime t = new ElapsedTime();
         while (opModeIsActive() && t.seconds() < MOVE_TIMEOUT_SEC) {
             double ramp = Math.min(1.0, 0.25 + t.seconds() / RAMP_SEC);
-            boolean done = true;
-            boolean anyMoved = false;
+            int travelled = 0;
             for (int i = 0; i < 4; i++) {
-                drive[i].setPower(PARK_SPEED * ramp * Math.abs(delta[i]) / maxDelta);
-                int pos = drive[i].getCurrentPosition();
-                if (Math.abs(target[i] - pos) > TOLERANCE_TICKS) done = false;
-                if (Math.abs(pos - start[i]) > 10) anyMoved = true;
+                drive[i].setPower(PARK_SPEED * ramp * delta[i] / maxDelta);
+                travelled += Math.abs(drive[i].getCurrentPosition() - start[i]);
             }
-            if (!anyMoved && t.seconds() > 0.7) {
+            if (travelled < 10 && t.seconds() > 0.7) {
                 telemetry.addLine("NO DRIVE ENCODERS. Plug in encoder cables.");
                 break;
             }
             status("Parking");
-            if (done) break;
+            if (travelled >= totalTarget - TOLERANCE_TICKS) break;
         }
         for (DcMotor m : drive) m.setPower(0);
     }
