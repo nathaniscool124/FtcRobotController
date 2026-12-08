@@ -24,8 +24,9 @@ public class AutoShootPark extends LinearOpMode {
 
     static final double DRIVE_TICKS_PER_REV = 537.7;
     static final double WHEEL_DIAMETER_IN   = 4.094;
-    static final double TICKS_PER_INCH      = DRIVE_TICKS_PER_REV / (Math.PI * WHEEL_DIAMETER_IN);
-    static final double STRAFE_MULTIPLIER   = 1.1;
+    // X-drive omni: robot moves sqrt(2) farther than the wheel surface, same forward and sideways
+    static final double TICKS_PER_INCH      = DRIVE_TICKS_PER_REV / (Math.PI * WHEEL_DIAMETER_IN) / Math.sqrt(2);
+    static final double STRAFE_MULTIPLIER   = 1.0;
     static final double PARK_SPEED          = 0.3;
     static final double RAMP_SEC            = 0.6;
     static final double MOVE_TIMEOUT_SEC    = 6.0;
